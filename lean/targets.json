@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-132343-06C3-NotikBoseGolombRulerChamberOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F\\subseteq K$ be finite fields of sizes $q$ and $q^2$, set $N=q^2-1$, and choose a generator $\\theta$ of $K^\\times$ and a multiplier $u$ with $\\gcd(u,N)=1$. Form the scaled Bose residues\n$$\nS=\\{ue\\bmod N\\mid e\\in\\{0,\\ldots,N-1\\},\\ \\exists a\\in F,\\ \\theta^e=\\theta+a\\}.\n$$\nCut the cycle at any largest gap between consecutive residues of $S$, including the wraparound gap among the gaps considered. Read the $q$ residues in forward cyclic order starting immediately after the cut and translate the first mark to zero, obtaining $0=x_0<\\cdots<x_{q-1}$.\n\nFor a label $p=(i,j)$ with $0\\le i<j<q$, write $d_x(p)=x_j-x_i$ and $d_y(p)=y_j-y_i$. Use the strict order of the distinct labelled differences $d_x(p)$ to define the chamber. Its real points are $0=y_0<\\cdots<y_{q-1}$ satisfying the following conditions for all labels $p,r$.\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n\nIs every such $x$ the unique shortest point of its chamber? That is, does $x$ belong to the chamber, and does every chamber point with $y_{q-1}\\le x_{q-1}$ satisfy $y=x$?",
+          "title": "Notik’s chamber optimality question for Bose Golomb rulers",
+          "value": "This asks whether Bose’s cyclic construction forces unique minimum length under the linear order and unit separation of the resulting ruler’s differences."
+        },
+        "zh": {
+          "statement": "设有限域 $F\\subseteq K$ 的大小分别为 $q$ 和 $q^2$，令 $N=q^2-1$。取乘法群 $K^\\times$ 的生成元 $\\theta$ 和满足 $\\gcd(u,N)=1$ 的乘子 $u$，构造乘过 $u$ 的 Bose 剩余类集合\n$$\nS=\\{ue\\bmod N\\mid e\\in\\{0,\\ldots,N-1\\},\\ \\exists a\\in F,\\ \\theta^e=\\theta+a\\}.\n$$\n在 $S$ 的循环相邻剩余类之间任选一个最大间隙切开，最大值的比较包括首尾相接处的间隙。从切口后的第一个剩余类起沿循环正向读出 $q$ 个标记，并平移使第一个标记为零，得到 $0=x_0<\\cdots<x_{q-1}$。\n\n对满足 $0\\le i<j<q$ 的标签 $p=(i,j)$，记 $d_x(p)=x_j-x_i$ 和 $d_y(p)=y_j-y_i$。用两两不同的带标签差值 $d_x(p)$ 的严格次序确定顺序室。室中的实数标记列 $0=y_0<\\cdots<y_{q-1}$ 对任意标签 $p,r$ 都满足以下条件。\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n\n对每个这样的 $x$，它是否是其顺序室中唯一的最短点？也就是说，$x$ 是否属于该室，并且室中任意满足 $y_{q-1}\\le x_{q-1}$ 的点是否都有 $y=x$？",
+          "title": "Notik 的 Bose Golomb 标尺顺序室最优性问题",
+          "value": "本题询问 Bose 循环构造所得标尺在保持差值线性次序和单位分离的实数顺序室内是否必为唯一最短点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Esther Notik"
+        ],
+        "locator": "arXiv:2611.22656v1, §10, p. 8, final bullet, Bose analogue of the §7 conjecture.",
+        "path": "README.md",
+        "prior_credit": "R. C. Bose introduced the finite-field construction in 1942. Esther Notik posed its chamber optimality question in §10. TrureTuring’s NotikBoseRuzsaChamber.result at 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the formal refutation. Its Bose witness uses q = 7, multiplier 5 and a largest gap of size 19. The reference length is 29 and the same real chamber contains a feasible point of length 28.",
+        "revision": "c04b1d6d17296559e9512c5018ea6c90394411c9",
+        "sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35"
+      },
+      "state": "preparing",
+      "target_digest": "82a538be4e8c238f1191ff2b9ffc2907aa424a719a8e22694d79589a940cbe0b"
+    }
+  }
 }
