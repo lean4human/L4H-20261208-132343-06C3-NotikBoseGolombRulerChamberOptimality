@@ -24,6 +24,30 @@
           "value": "本题询问 Bose 循环构造所得标尺在保持差值线性次序和单位分离的实数顺序室内是否必为唯一最短点。"
         }
       },
+      "review": {
+        "boundary_cases": "Tied largest gaps are included. The wraparound interval is treated as a cyclic gap. For q=2 there is one labelled distance. Real chamber constraints allow equality at unit separation.",
+        "correspondence": {
+          "conclusion": "The positive target says that each such Bose ruler is feasible and is the unique minimum of total length in its real order chamber.",
+          "correspondence": "Positive kept gaps and a membership biconditional describe the largest-gap cut. Differences are interval sums of kept gaps. Real feasibility reproduces Definition 1 and the order-chamber description in §2. The length comparison and equality of gap vectors give unique minimality.",
+          "definitions": "Bose exponents on theta+F are multiplied by a unit modulo q²−1. A largest-gap cut produces a zero-based list of marks. The real chamber uses the ordered labels of the positive differences and unit separation from zero and between different differences.",
+          "hypotheses": "All quadratic finite field extensions, choices of multiplicative generator, modular units and largest cyclic gaps are included. Both tuples of marks have first mark zero.",
+          "reviewer": "site-review-IKRVF_XDu5plDZ22K7B5XQ9ke75HcWmwBXKyikXmL0w",
+          "scope": "This target is the Bose analogue from the final bullet of §10. The companion Singer and Ruzsa families and the eight-to-ten-mark global minimizer question have separate target statements.",
+          "source_statement": "Esther Notik, arXiv:2611.22656v1, §10, p. 8, final bullet, asks the Bose-family analogue of the unique chamber minimum conjecture in §7, pp. 6–7."
+        },
+        "dependencies": "The target uses Mathlib. The independent disproof imports the fixed upstream module D5.S3.Geometry.FiniteGeometry.NotikBoseRuzsaChamber at 6a8f937d37846efcc7c664305f7b5038f5239c57, where the resulting Bose proposition is definitionally equal to the frozen target.",
+        "domains": "Field cardinalities, exponents, modular representatives and reference gaps use natural numbers. Comparison gaps and length inequalities use real numbers.",
+        "evidence": {
+          "audit_sha256": "7ac2fb79ec9afa7d7129091cefe025bdb078e0f42cdecbe07655b408b933ad9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54f05410712e38141f1366883ecd65b67f9cce3f562d067d946af1228166ee9e"
+        },
+        "nonvacuity": "For q=7, theta = 1+X modulo X²+4 has order 48, and multiplier 5 gives a largest omitted gap of 19. The exact alternative retains every labelled distance relation and reduces length from 29 to 28.",
+        "preparer": "site-publication-c04b1d6d17296559e9512c5018ea6c90394411c9",
+        "reviewer": "site-review-IKRVF_XDu5plDZ22K7B5XQ9ke75HcWmwBXKyikXmL0w",
+        "source_sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35",
+        "target_digest": "82a538be4e8c238f1191ff2b9ffc2907aa424a719a8e22694d79589a940cbe0b"
+      },
       "source": {
         "authors": [
           "Esther Notik"
@@ -34,7 +58,7 @@
         "revision": "c04b1d6d17296559e9512c5018ea6c90394411c9",
         "sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82a538be4e8c238f1191ff2b9ffc2907aa424a719a8e22694d79589a940cbe0b"
     }
   }
