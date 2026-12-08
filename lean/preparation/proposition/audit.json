@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For q=2 the affine line has two points and N=3. A theta in the base field has order at most q−1, so it cannot satisfy the generator hypothesis.",
+      "clause": "bose-affine-residues",
+      "conclusion": "The claim applies to the Bose family in Notik’s comparison. The affine line has exactly q nonzero points since theta lies outside F, and exponentiation and unit multiplication preserve its size.",
+      "definitions": "BoseResidue represents the set of scaled residue classes modulo q²−1 whose unscaled exponents give the affine line theta+F. Every representative of a modular unit gives the same multiplied set.",
+      "dependencies": "BoseResidue uses e : Fin N, modular multiplication and the algebra map. The fixed upstream repeats this definition at lines 75–80 and the quantified Bose proposition at lines 89–96.",
+      "hypotheses": "Finite F and its field axioms force q ≥ 2. Nat.card K = q² then ensures K is finite. Algebra embeds F in K. The order condition identifies generators of the group of q²−1 nonzero elements.",
+      "nonvacuity": "Every finite field has a quadratic extension with cyclic multiplicative group. The independent computation also verifies q=7 and multiplier 5.",
+      "quantifiers": "The assertion covers each prime power q, each size-q base field embedded in a size-q² field, each generator theta and each unit multiplier u.",
+      "scope_and_credit": "Esther Notik, arXiv:2611.22656v1, §10, p. 8, final bullet. R. C. Bose introduced the affine construction in reference [4] (1942).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulo prefix sums allow traversal across residue zero. The non-strict comparison permits tied maximizing gaps.",
+      "clause": "largest-cyclic-gap",
+      "conclusion": "The omitted gap has size N minus the total span and is at least as large as every kept consecutive gap, so the first mark is immediately after a maximizing cut.",
+      "definitions": "The successive partial sums starting from zero give the translated marks. Their translates by start, taken modulo N, give exactly the residue set.",
+      "dependencies": "The interval sums and finite indexing encode gap coordinates. The upstream Bose cut is checked at lines 291–299.",
+      "hypotheses": "Positive kept gaps and total below N imply the prefix sums traverse the cycle in strict forward order. The biconditional excludes extra residues and missing residues.",
+      "nonvacuity": "A nonempty finite cyclic set with q ≥ 2 has a largest positive gap. The independently computed Bose witness has residues 4, 5, 9, 11, 30, 39, 42 and a cut from 11 to 30 of size 19.",
+      "quantifiers": "Every start residue and gap vector of length q−1 satisfying LargestGapCut is considered.",
+      "scope_and_credit": "The construction of a ruler by omitting a largest cyclic gap comes from Notik’s §7, pp. 6–7. The last bullet of §10 asks for the Bose analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal candidate distances are excluded when reference labels differ. Equality at distance 1 or at a rank separation of 1 is allowed.",
+      "clause": "real-order-chamber",
+      "conclusion": "All real comparisons satisfy Definition 1 and preserve the prescribed order. Unit inequalities for consecutive ranks imply the inequalities for all ordered pairs by addition.",
+      "definitions": "Each labelled difference is the sum of successive gaps over its index interval. The strict ordering of reference labels fixes which direction of each pairwise real separation inequality holds.",
+      "dependencies": "Label and distance encode the interval indicators of §2 using Fin indices. The frozen real predicate uses ordinary linear differences after the cut.",
+      "hypotheses": "Reference differences are distinct. For each real candidate every labelled difference is at least 1, including every adjacent-mark gap.",
+      "nonvacuity": "The reference from a Bose cut is an integer Golomb ruler. Its positive distinct integer differences meet the unit inequalities. For q=7 the independently enumerated 21 labelled distances all satisfy them for the reference and rational alternative.",
+      "quantifiers": "The predicates quantify over all increasing mark-index pairs and over every pair of such distance labels. The comparison gaps in UniqueShortest range over ℝ.",
+      "scope_and_credit": "Notik’s Definition 1 and §2, pp. 1–2. If two distinct directed Bose differences coincide modulo N, equality of ratios of affine-line points forces equality of the ordered pairs by comparing the base-field coefficients of 1 and theta. Thus the reference has distinct ordinary positive differences after any such cut.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict length comparison tests ties as well as strict improvements. With two marks, the chamber condition is a single gap of at least 1.",
+      "clause": "unique-minimum-length",
+      "conclusion": "The reference is a minimizer and the unique point attaining its length. A strictly shorter feasible point refutes the universal assertion.",
+      "definitions": "With first mark zero, the last mark equals the sum of all gaps. Equality of gap functions is equivalent to equality of normalized mark sequences.",
+      "dependencies": "Lean 4.35.0 independently compiled the fixed target and upstream file at 6a8f937d37846efcc7c664305f7b5038f5239c57. The target is definitionally Bose, and result applied to Or.inl gives wishpool_disproof.",
+      "hypotheses": "The integer reference is cast into ℝ and required to lie in its own chamber. Real comparison points are subject to the same inequalities.",
+      "nonvacuity": "For q=7 a reference of length 29 has the chamber point (0, 17/2, 23/2, 21, 22, 26, 28). The minimum alternative labelled distance and consecutive distance separation are both 1.",
+      "quantifiers": "For every admissible Bose reference, every real chamber point whose total length is at most the reference length must coincide with it.",
+      "scope_and_credit": "Notik proposed the Bose analogue in §10. TrureTuring’s result at lines 313–316 proves the negation of Bose ∨ Ruzsa. The Bose instance suffices to refute the complete universal Bose claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54f05410712e38141f1366883ecd65b67f9cce3f562d067d946af1228166ee9e",
+  "repository": "lean4human/L4H-20261208-132343-06C3-NotikBoseGolombRulerChamberOptimality",
+  "reviewer_operation": "site-review-IKRVF_XDu5plDZ22K7B5XQ9ke75HcWmwBXKyikXmL0w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v1 PDF and archived bytes agree. The freeze on the original publication revision contains the submitted English manuscript and the exact Lean bytes. The two publication translations preserve §7’s largest-gap cut and unique shortest-point conclusion when applied to the Bose construction requested in §10. Every scaled Bose set and every largest cut are included. Gap coordinates give a bijection with normalized marks, and preserving the strict order of all labelled positive distances with unit separation reproduces Definition 1 and §2. The formal proposition exactly captures the universal positive Bose assertion. The companion topics have distinct mathematical scopes. The fixed upstream formal refutation independently checks against this target, and the shorter point also passes an exact arithmetic check of all 21 labelled distances.",
+  "source_digest": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35",
+  "target_id": "proposition"
+}

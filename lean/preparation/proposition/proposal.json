@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F\\subseteq K$ be finite fields of sizes $q$ and $q^2$, set $N=q^2-1$, and choose a generator $\\theta$ of $K^\\times$ and a multiplier $u$ with $\\gcd(u,N)=1$. Form the scaled Bose residues",
+      "id": "bose-affine-residues",
+      "lean_fragment": "  ∀ (q : ℕ) (F K : Type) [Field F] [Field K] [Algebra F K] [Finite F],\n    Nat.card F = q → Nat.card K = q ^ 2 →\n    ∀ (theta : K) (u : ℕ), orderOf theta = q ^ 2 - 1 →\n      u.Coprime (q ^ 2 - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cut the cycle at any largest gap between consecutive residues of $S$, including the wraparound gap among the gaps considered.",
+      "id": "largest-cyclic-gap",
+      "lean_fragment": "  (∀ i : Fin n, 0 < g i) ∧ NotikBose.intervalSum g 0 n < N ∧\n    (∀ i : Fin n, g i ≤ N - NotikBose.intervalSum g 0 n) ∧\n    ∀ r : Fin N, residues r ↔\n      ∃ i : Fin (n + 1), r.val = (start.val + NotikBose.intervalSum g 0 i.val) % N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the strict order of the distinct labelled differences $d_x(p)$ to define the chamber.",
+      "id": "real-order-chamber",
+      "lean_fragment": "  (∀ p q : NotikBose.Label n,\n    NotikBose.distance reference p = NotikBose.distance reference q → p = q) ∧\n    (∀ p : NotikBose.Label n, 1 ≤ NotikBose.distance g p) ∧\n    ∀ p q : NotikBose.Label n, NotikBose.distance reference p < NotikBose.distance reference q →\n      NotikBose.distance g p + 1 ≤ NotikBose.distance g q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every such $x$ the unique shortest point of its chamber? That is, does $x$ belong to the chamber, and does every chamber point with $y_{q-1}\\le x_{q-1}$ satisfy $y=x$?",
+      "id": "unique-minimum-length",
+      "lean_fragment": "  NotikBose.ChamberOrder g (fun i => (g i : ℝ)) ∧\n    ∀ x : Fin n → ℝ, NotikBose.ChamberOrder g x →\n      NotikBose.intervalSum x 0 n ≤ ((NotikBose.intervalSum g 0 n : ℕ) : ℝ) → x = fun i => (g i : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c04b1d6d17296559e9512c5018ea6c90394411c9",
+  "reading": {
+    "en": {
+      "contribution": "The Bose question asks whether every scaled Bose ruler obtained by a largest-gap cut minimizes length uniquely among real rulers with the same labelled distance order and unit separation. A verified q = 7 example has a reference of length 29 and a feasible ruler of length 28 in its chamber.",
+      "credit": "Esther Notik posed the question in arXiv:2611.22656v1, 17 November 2026, §10, p. 8. R. C. Bose introduced the affine construction in 1942. The fixed TrureTuring declaration NotikBoseRuzsaChamber.result supplies the later formal refutation.",
+      "motivation": "Notik studied real Golomb rulers with unit separation and formulated unique chamber optimality for Singer rulers cut at a largest cyclic gap. Section 10 asks whether it extends to the Bose construction.",
+      "statement": "Let $F\\subseteq K$ be finite fields of sizes $q$ and $q^2$, set $N=q^2-1$, and choose a generator $\\theta$ of $K^\\times$ and a multiplier $u$ with $\\gcd(u,N)=1$. Form the scaled Bose residues\n$$\nS=\\{ue\\bmod N\\mid e\\in\\{0,\\ldots,N-1\\},\\ \\exists a\\in F,\\ \\theta^e=\\theta+a\\}.\n$$\nCut the cycle at any largest gap between consecutive residues of $S$, including the wraparound gap among the gaps considered. Read the $q$ residues in forward cyclic order starting immediately after the cut and translate the first mark to zero, obtaining $0=x_0<\\cdots<x_{q-1}$.\n\nFor a label $p=(i,j)$ with $0\\le i<j<q$, write $d_x(p)=x_j-x_i$ and $d_y(p)=y_j-y_i$. Use the strict order of the distinct labelled differences $d_x(p)$ to define the chamber. Its real points are $0=y_0<\\cdots<y_{q-1}$ satisfying the following conditions for all labels $p,r$.\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n\nIs every such $x$ the unique shortest point of its chamber? That is, does $x$ belong to the chamber, and does every chamber point with $y_{q-1}\\le x_{q-1}$ satisfy $y=x$?",
+      "title": "Notik’s chamber optimality question for Bose Golomb rulers"
+    },
+    "zh": {
+      "contribution": "Bose 子问要求对每个单位倍乘及每个最大间隙切法，判定其标尺是否在保持带标签差值顺序和单位分离的实数顺序室中唯一最短。已核验的 q = 7 反例中，原标尺长 29，同室存在长 28 的实数标尺。",
+      "credit": "Esther Notik 在 2026 年 11 月 17 日的 arXiv:2611.22656v1 第 8 页第 10 节提出此问。R. C. Bose 于 1942 年给出仿射构造。TrureTuring 的固定声明 NotikBoseRuzsaChamber.result 给出形式化否证。",
+      "motivation": "Esther Notik 研究带单位分离条件的实数 Golomb 标尺，在第 7 节提出最大间隙切出的 Singer 标尺在其顺序室内唯一最短的猜想。第 10 节询问 Bose 构造是否有相同性质。",
+      "statement": "设有限域 $F\\subseteq K$ 的大小分别为 $q$ 和 $q^2$，令 $N=q^2-1$。取乘法群 $K^\\times$ 的生成元 $\\theta$ 和满足 $\\gcd(u,N)=1$ 的乘子 $u$，构造乘过 $u$ 的 Bose 剩余类集合\n$$\nS=\\{ue\\bmod N\\mid e\\in\\{0,\\ldots,N-1\\},\\ \\exists a\\in F,\\ \\theta^e=\\theta+a\\}.\n$$\n在 $S$ 的循环相邻剩余类之间任选一个最大间隙切开，最大值的比较包括首尾相接处的间隙。从切口后的第一个剩余类起沿循环正向读出 $q$ 个标记，并平移使第一个标记为零，得到 $0=x_0<\\cdots<x_{q-1}$。\n\n对满足 $0\\le i<j<q$ 的标签 $p=(i,j)$，记 $d_x(p)=x_j-x_i$ 和 $d_y(p)=y_j-y_i$。用两两不同的带标签差值 $d_x(p)$ 的严格次序确定顺序室。室中的实数标记列 $0=y_0<\\cdots<y_{q-1}$ 对任意标签 $p,r$ 都满足以下条件。\n$$\nd_y(p)\\ge 1,\\qquad d_x(p)<d_x(r)\\ \\Longrightarrow\\ d_y(p)+1\\le d_y(r).\n$$\n\n对每个这样的 $x$，它是否是其顺序室中唯一的最短点？也就是说，$x$ 是否属于该室，并且室中任意满足 $y_{q-1}\\le x_{q-1}$ 的点是否都有 $y=x$？",
+      "title": "Notik 的 Bose Golomb 标尺顺序室最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-132343-06C3-NotikBoseGolombRulerChamberOptimality",
+  "review_scope": {
+    "boundary_cases": "Tied largest gaps are included. The wraparound interval is treated as a cyclic gap. For q=2 there is one labelled distance. Real chamber constraints allow equality at unit separation.",
+    "correspondence": {
+      "conclusion": "The positive target says that each such Bose ruler is feasible and is the unique minimum of total length in its real order chamber.",
+      "correspondence": "Positive kept gaps and a membership biconditional describe the largest-gap cut. Differences are interval sums of kept gaps. Real feasibility reproduces Definition 1 and the order-chamber description in §2. The length comparison and equality of gap vectors give unique minimality.",
+      "definitions": "Bose exponents on theta+F are multiplied by a unit modulo q²−1. A largest-gap cut produces a zero-based list of marks. The real chamber uses the ordered labels of the positive differences and unit separation from zero and between different differences.",
+      "hypotheses": "All quadratic finite field extensions, choices of multiplicative generator, modular units and largest cyclic gaps are included. Both tuples of marks have first mark zero.",
+      "reviewer": "site-review-IKRVF_XDu5plDZ22K7B5XQ9ke75HcWmwBXKyikXmL0w",
+      "scope": "This target is the Bose analogue from the final bullet of §10. The companion Singer and Ruzsa families and the eight-to-ten-mark global minimizer question have separate target statements.",
+      "source_statement": "Esther Notik, arXiv:2611.22656v1, §10, p. 8, final bullet, asks the Bose-family analogue of the unique chamber minimum conjecture in §7, pp. 6–7."
+    },
+    "dependencies": "The target uses Mathlib. The independent disproof imports the fixed upstream module D5.S3.Geometry.FiniteGeometry.NotikBoseRuzsaChamber at 6a8f937d37846efcc7c664305f7b5038f5239c57, where the resulting Bose proposition is definitionally equal to the frozen target.",
+    "domains": "Field cardinalities, exponents, modular representatives and reference gaps use natural numbers. Comparison gaps and length inequalities use real numbers.",
+    "nonvacuity": "For q=7, theta = 1+X modulo X²+4 has order 48, and multiplier 5 gives a largest omitted gap of 19. The exact alternative retains every labelled distance relation and reduces length from 29 to 28.",
+    "preparer": "site-publication-c04b1d6d17296559e9512c5018ea6c90394411c9",
+    "reviewer": "site-review-IKRVF_XDu5plDZ22K7B5XQ9ke75HcWmwBXKyikXmL0w",
+    "source_sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35",
+    "target_digest": "82a538be4e8c238f1191ff2b9ffc2907aa424a719a8e22694d79589a940cbe0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther Notik"
+    ],
+    "locator": "arXiv:2611.22656v1, §10, p. 8, final bullet, Bose analogue of the §7 conjecture.",
+    "path": "README.md",
+    "prior_credit": "R. C. Bose introduced the finite-field construction in 1942. Esther Notik posed its chamber optimality question in §10. TrureTuring’s NotikBoseRuzsaChamber.result at 6a8f937d37846efcc7c664305f7b5038f5239c57 supplies the formal refutation. Its Bose witness uses q = 7, multiplier 5 and a largest gap of size 19. The reference length is 29 and the same real chamber contains a feasible point of length 28.",
+    "revision": "c04b1d6d17296559e9512c5018ea6c90394411c9",
+    "sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35"
+  },
+  "source_digest": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35",
+  "sources": {
+    "README.md": {
+      "sha256": "3d6e7962fd7c7a996099496a86a489492109710e8c0e617cf3e839df7a87eb35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Algebra.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.GroupTheory.OrderOfElement\n\nopen scoped BigOperators\n\n/-- The labelled distances are indexed by increasing pairs of mark indices. -/\ndef NotikBose.Label (n : ℕ) : Type := {p : Fin (n + 1) × Fin (n + 1) // p.1 < p.2}\n\n/-- The sum of kept gaps starting at mark `i` and ending at mark `j`. -/\ndef NotikBose.intervalSum {A : Type} [AddCommMonoid A] {n : ℕ} (g : Fin n → A) (i j : ℕ) : A :=\n  ∑ k : Fin n, if i ≤ k.val ∧ k.val < j then g k else 0\n\n/-- The labelled distance from the first mark of the pair to the second. -/\ndef NotikBose.distance {A : Type} [AddCommMonoid A] {n : ℕ}\n    (g : Fin n → A) (p : NotikBose.Label n) : A :=\n  NotikBose.intervalSum g p.val.1.val p.val.2.val\n\n/-- The reference distances are distinct. The candidate has unit separation from zero\nand between distances in the reference order. -/\ndef NotikBose.ChamberOrder {A : Type} [AddCommMonoid A] [One A] [LE A] {n : ℕ}\n    (reference : Fin n → ℕ) (g : Fin n → A) : Prop :=\n  (∀ p q : NotikBose.Label n,\n    NotikBose.distance reference p = NotikBose.distance reference q → p = q) ∧\n    (∀ p : NotikBose.Label n, 1 ≤ NotikBose.distance g p) ∧\n    ∀ p q : NotikBose.Label n, NotikBose.distance reference p < NotikBose.distance reference q →\n      NotikBose.distance g p + 1 ≤ NotikBose.distance g q\n\n/-- The reference distances are distinct, and the reference is the only shortest point\nof its real chamber. The first mark is fixed at zero in gap coordinates. -/\ndef NotikBose.UniqueShortest {n : ℕ} (g : Fin n → ℕ) : Prop :=\n  NotikBose.ChamberOrder g (fun i => (g i : ℝ)) ∧\n    ∀ x : Fin n → ℝ, NotikBose.ChamberOrder g x →\n      NotikBose.intervalSum x 0 n ≤ ((NotikBose.intervalSum g 0 n : ℕ) : ℝ) → x = fun i => (g i : ℝ)\n\n/-- The cut starts at a member of the cyclic set. The omitted gap has size\n`N - NotikBose.intervalSum g 0 n` and is at least as large as every kept gap. -/\ndef NotikBose.LargestGapCut {N n : ℕ} (residues : Fin N → Prop) (start : Fin N)\n    (g : Fin n → ℕ) : Prop :=\n  (∀ i : Fin n, 0 < g i) ∧ NotikBose.intervalSum g 0 n < N ∧\n    (∀ i : Fin n, g i ≤ N - NotikBose.intervalSum g 0 n) ∧\n    ∀ r : Fin N, residues r ↔\n      ∃ i : Fin (n + 1), r.val = (start.val + NotikBose.intervalSum g 0 i.val) % N\n\n/-- The exponents on the affine line through the generator, multiplied by `u` modulo\nthe order of the multiplicative group. -/\ndef NotikBose.BoseResidue {F K : Type} [Field F] [Field K] [Algebra F K] {N : ℕ}\n    (theta : K) (u : ℕ) (r : Fin N) : Prop :=\n  ∃ e : Fin N, r.val = (u * e.val) % N ∧\n    ∃ a : F, theta ^ e.val = theta + algebraMap F K a\n\n/-- The Bose assertion over every finite base field and quadratic extension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (F K : Type) [Field F] [Field K] [Algebra F K] [Finite F],\n    Nat.card F = q → Nat.card K = q ^ 2 →\n    ∀ (theta : K) (u : ℕ), orderOf theta = q ^ 2 - 1 →\n      u.Coprime (q ^ 2 - 1) →\n      ∀ (start : Fin (q ^ 2 - 1)) (g : Fin (q - 1) → ℕ),\n        NotikBose.LargestGapCut (NotikBose.BoseResidue (F := F) theta u) start g →\n          NotikBose.UniqueShortest g\n",
+    "state": "preparing",
+    "target_digest": "82a538be4e8c238f1191ff2b9ffc2907aa424a719a8e22694d79589a940cbe0b"
+  },
+  "target_id": "proposition"
+}
